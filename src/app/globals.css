@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  --pink-light: #FCE4EC;
+  --pink-soft: #F8BBD0;
+  --blue-light: #E3F2FD;
+  --blue-sky: #BBDEFB;
+  --white: #FFFFFF;
+  --text-main: #455A64;
+  --accent-pink: #EC8EAE;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 35px -10px rgba(236, 142, 174, 0.22),
+    0 4px 16px -4px rgba(187, 222, 251, 0.28);
+}
+
+.soft-glow {
+  box-shadow: 0 0 30px rgba(236, 142, 174, 0.35),
+    0 0 60px rgba(187, 222, 251, 0.25);
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient-slow {
+  background-size: 200% 200%;
+  animation: gradientShift 14s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gradient-slow {
+    animation: none;
+  }
+}
